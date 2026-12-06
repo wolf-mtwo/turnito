@@ -7,6 +7,7 @@ import { Console } from './Console';
 import { routes as product_routes } from './console/products/routes';
 import { routes as inventory_routes } from './console/inventory/FeatureRoute';
 import { routes as sales_point_routes } from './console/sales-points/FeatureRoute';
+import { routes as client_routes } from './console/clients/FeatureRoute';
 
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
@@ -23,6 +24,7 @@ const MAIN_OPTIONS: MenuOption[] = [
   { key: 'shopping_cart', label: 'Productos', uri: `${GENERIC.APP_BASE_URL}/products` },
   { key: 'gift', label: 'Ofertas', uri: `${GENERIC.APP_BASE_URL}/offers` },
   { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
+  { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
 ];
 
 const HELPER_OPTIONS: MenuOption[] = [
@@ -46,6 +48,7 @@ const ConsoleRoutes = () => {
         {product_routes(area)}
         {inventory_routes()}
         {sales_point_routes(area)}
+        {client_routes(area)}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
