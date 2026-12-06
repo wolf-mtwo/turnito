@@ -1,0 +1,32 @@
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about-content {
+  color: #ffffff;
+}
+
+.about-ask {
+  margin: 0;
+  font-size: 24px;
+}
+
+.about-name {
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.about-contact {
+  margin-top: 24px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+
+  p {
+    margin: 4px 0;
+  }
+}

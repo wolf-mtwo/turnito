@@ -15,3 +15,27 @@ quieren dejar atrás la agenda de papel y los mensajes de WhatsApp.
 
 "Turno" viene del latín *tornus*, el torno del alfarero: algo que gira vuelve a
 su punto, como cuando "te toca". Así que Turnito es, literalmente, "tu vueltita". 😄
+
+## Running your application as DEVELOPER
+
+```
+npm install
+npm run dev
+```
+
+## Available Scripts
+
+```
+npm test
+npm run build
+```
+
+### Deployment
+
+```
+npm run build
+```
+ 
+## Licencia
+
+Distribuido bajo la licencia [Apache 2.0](LICENSE).

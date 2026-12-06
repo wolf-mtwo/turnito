@@ -11,7 +11,7 @@ export default defineConfig({
       keywords: 'turnito, agendar citas, turnos, reservas, agenda, calendario, recordatorios, barberías, clínicas, consultorios, salones',
       author: 'Turnito',
       robots: 'index, follow',
-      'theme-color': '#000000',
+      'theme-color': '#004C53',
       'application-name': 'Turnito',
       'apple-mobile-web-app-title': 'Turnito',
       'og:type': { property: 'og:type', content: 'website' },
@@ -23,8 +23,10 @@ export default defineConfig({
       'twitter:title': 'Turnito',
       'twitter:description': 'App para agendar citas y reservar turnos online. Calendario, recordatorios y gestión de horarios para tu negocio.',
     },
+    favicon: './public/favicon.ico',
     tags: [
       { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.json' } },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/logo192.png' } },
     ],
   },
   plugins: [
