@@ -21,7 +21,6 @@ const AccountRoutes = () => {
       <Route path="/accounts" element={<Accounts />}>
         <Route path="detail" element={<AccountDetail account={account as Account} />} />
         <Route path="update" element={<AccountUpdate account={account as Account} />} />
-        <Route path="area" element={area && <HomeAreaUpdate key={area._id} area={area} />} />
         <Route path="license" element={<AccountLicense />} />
         <Route path="password" element={<AccountPassword />} />
         <Route path="*" element={<NotFound />} />

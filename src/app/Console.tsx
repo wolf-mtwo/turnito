@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router';
 
-import { BACKGROUND } from 'generics/constants';
+import { BACKGROUND, GENERIC } from 'generics/constants';
 import { Screen } from 'components/screens/v2';
 import { Flex } from 'components/grids/v5';
 import { Session } from 'administrator/features/auth/session/Session';
@@ -13,7 +13,7 @@ const Console = () => {
   const { area } = useSelector((state: any) => state.apps);
   const { token } = useSelector((state: any) => state.auth);
 
-  if (!token) {
+  if (!token && !GENERIC.IS_SERVERLESS) {
     return <Navigate to="/login" replace />;
   }
 
