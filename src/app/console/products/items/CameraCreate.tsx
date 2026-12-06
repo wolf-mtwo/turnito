@@ -75,7 +75,6 @@ const CameraCreate = ({ area }: CameraCreateProps) => {
     .then((response) => {
       const image_id = response?.data?._id ?? null;
       return service.create({
-        group_id: area.group_id,
         name: item.name,
         description: '',
         image_id,

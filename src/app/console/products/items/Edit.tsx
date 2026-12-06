@@ -34,7 +34,6 @@ const Edit = ({ area }: GItemProps) => {
     on_images_change,
     on_checkbox_change,
   } = useFormReducer<Partial<Product>>({
-    group_id: area.group_id,
     name: '',
     description: '',
     code: generate_code(),

@@ -29,8 +29,7 @@ interface GItemsProps {
 const GItems = ({ area }: GItemsProps) => {
   const navigate = useNavigate();
   const { view_mode } = useSelector((state: any) => state.grid);
-  const extra_params = useMemo(() => ({ group_id: area.group_id }), [area.group_id]);
-  const { items, loading, on_search, on_load_more } = useCrudPagination<Product>(service, 'name', extra_params);
+  const { items, loading, on_search, on_load_more } = useCrudPagination<Product>(service, 'name');
   const [stocks, set_stocks] = useState<Record<string, ProductStock>>({});
   const sale_prices = useMemo(() => (
     Object.fromEntries(Object.entries(stocks).map(([product_id, stock]) => [product_id, stock.price_sale]))
@@ -84,7 +83,6 @@ const GItems = ({ area }: GItemsProps) => {
 
   return (
     <Flex class_name="text-separator">
-      asdasd
       <ContentTitle config={ITEMS_HEADER} />
       <Flex.Buttoms>
         <Search on_search={on_search} />

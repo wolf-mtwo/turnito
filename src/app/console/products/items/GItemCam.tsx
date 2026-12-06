@@ -47,7 +47,6 @@ const GItemCam = ({ area }: GItemCamProps) => {
     on_string_change,
     on_checkbox_change,
   } = useFormReducer<Partial<Product>>({
-    group_id: area.group_id,
     name: '',
     description: '',
     categories: [],

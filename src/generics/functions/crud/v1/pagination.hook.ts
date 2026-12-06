@@ -5,11 +5,13 @@ import { toast } from 'generics/services/v4';
 import loader from 'generics/services/v4/loader.service';
 import { PAGE_SIZE } from 'components/generics/v2';
 
+const EMPTY_PARAMS: Record<string, string> = {};
+
 interface PaginationService<T> {
   find_by: (pagination: { page: number; limit: number }, params: Record<string, string>) => AxiosPromise<T[]>;
 }
 
-const useCrudPagination = <T>(service: PaginationService<T>, search_property: string, extra_params: Record<string, string> = {}) => {
+const useCrudPagination = <T>(service: PaginationService<T>, search_property: string, extra_params: Record<string, string> = EMPTY_PARAMS) => {
   const [items, set_items] = useState<T[]>([]);
   const [loading, set_loading] = useState(false);
   const page = useRef(0);

@@ -49,7 +49,6 @@ const EasyCreate = ({ area }: EasyCreateProps) => {
 
   const on_save = () => {
     service.create({
-      group_id: area.group_id,
       name: item.name,
       description: '',
       image_id: item.image_id,

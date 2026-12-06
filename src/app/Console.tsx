@@ -13,9 +13,9 @@ const Console = () => {
   const { area } = useSelector((state: any) => state.apps);
   const { token } = useSelector((state: any) => state.auth);
 
-  // if (!token) {
-  //   return <Navigate to="/login" replace />;
-  // }
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
 
   return (
     <Flex direction={Flex.H}>
