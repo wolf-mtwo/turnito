@@ -34,6 +34,7 @@ const MAIN_OPTIONS: MenuOption[] = [
 const HELPER_OPTIONS: MenuOption[] = [
   { key: 'tutorials', label: 'Tutoriales', uri: '/tutorials', variant: 'text' },
   { key: 'about', label: 'Acerca de', uri: '/about', variant: 'text' },
+  { key: 'github', label: 'GitHub', uri: 'https://github.com/wolf-mtwo/turnito', variant: 'text' },
 ];
 
 const ConsoleRoutes = () => {

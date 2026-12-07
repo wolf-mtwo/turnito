@@ -15,6 +15,11 @@ const HeaderOption = ({ option }: HeaderOptionProps) => {
     if (!option) {
       throw new Error('option is undefined');
     }
+    // external links open in a new tab, internal ones use the router
+    if (/^https?:\/\//.test(option.uri)) {
+      window.open(option.uri, '_blank', 'noopener,noreferrer');
+      return;
+    }
     navigate(option.uri);
   };
 
