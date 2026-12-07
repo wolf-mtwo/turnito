@@ -5,11 +5,11 @@ import { format_minutes, to_date_key } from './schedule.functions';
 type ChipColor = 'default' | 'info' | 'success' | 'error' | 'warning';
 
 const STATUS_CHIP: Record<AppointmentStatus, { label: string; color: ChipColor }> = {
-  booked: { label: 'Reservada', color: 'info' },
-  confirmed: { label: 'Confirmada', color: 'success' },
+  booked: { label: 'Reservada', color: 'default' },
+  confirmed: { label: 'Confirmada', color: 'default' },
   completed: { label: 'Completada', color: 'default' },
-  cancelled: { label: 'Cancelada', color: 'error' },
-  no_show: { label: 'No asistió', color: 'warning' },
+  cancelled: { label: 'Cancelada', color: 'default' },
+  no_show: { label: 'No asistió', color: 'default' },
 };
 
 const STATUS_OPTIONS = (Object.keys(STATUS_CHIP) as AppointmentStatus[])

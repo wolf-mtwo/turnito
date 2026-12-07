@@ -13,7 +13,6 @@ import { is_upcoming, sort_by_time } from '../../appointment.functions';
 import { ScheduleData, use_schedule_data } from '../../use_schedule_data';
 import { AppointmentList } from '../list/AppointmentList';
 import { EditAppointmentDialog } from './EditAppointmentDialog';
-import { NewAppointmentDialog } from './NewAppointmentDialog';
 
 interface GItemsProps {
   area: Area;
@@ -39,7 +38,6 @@ const GItems = ({ area }: GItemsProps) => {
   const data = use_schedule_data(area._id);
   const [search, set_search] = useState('');
   const [filter, set_filter] = useState<AppointmentFilter>('upcoming');
-  const [creating, set_creating] = useState(false);
   const [editing, set_editing] = useState<Appointment | null>(null);
 
   const items = useMemo(() => {
@@ -52,14 +50,6 @@ const GItems = ({ area }: GItemsProps) => {
 
   const on_back_click = () => {
     navigate(ROUTE.SCHEDULE);
-  };
-
-  const on_new_click = () => {
-    set_creating(true);
-  };
-
-  const on_new_close = () => {
-    set_creating(false);
   };
 
   const on_filter_change = (value: string) => {
@@ -78,7 +68,6 @@ const GItems = ({ area }: GItemsProps) => {
     <Flex class_name="text-separator">
       <PageHeader config={APPOINTMENTS_HEADER}>
         <WButton variant="outlined" on_click={on_back_click} label="Volver al horario" />
-        <WButton variant="contained" on_click={on_new_click} label="Nueva cita" />
       </PageHeader>
       <Flex.Buttoms>
         <WToggleButtonGroup value={filter} options={FILTER_OPTIONS} on_change={on_filter_change} />
@@ -88,7 +77,6 @@ const GItems = ({ area }: GItemsProps) => {
         {(items.length === 0) && <EmptyInfo description={EMPTY_APPOINTMENTS_MESSAGE} />}
         {(items.length > 0) && <AppointmentList items={items} data={data} on_select={on_edit} on_edit={on_edit} />}
       </Flex.Item>
-      <NewAppointmentDialog area={area} open={creating} on_close={on_new_close} />
       <EditAppointmentDialog appointment={editing} on_close={on_edit_close} />
     </Flex>
   );

@@ -11,7 +11,6 @@ import { Appointment } from 'app/models/appointments.model';
 import { is_upcoming, sort_by_time, format_date, format_time_range } from 'app/console/schedule/appointment.functions';
 import { use_schedule_data } from 'app/console/schedule/use_schedule_data';
 import { AppointmentList } from 'app/console/schedule/appointments/list/AppointmentList';
-import { NewAppointmentDialog } from 'app/console/schedule/appointments/items/NewAppointmentDialog';
 import { EditAppointmentDialog } from 'app/console/schedule/appointments/items/EditAppointmentDialog';
 import { CURRENCY } from 'app/console/services/constants';
 
@@ -45,7 +44,6 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
   const client = data.client_map.get(_id || '');
   const [filter, set_filter] = useState<HistoryFilter>('all');
   const [editing_client, set_editing_client] = useState(false);
-  const [creating, set_creating] = useState(false);
   const [editing, set_editing] = useState<Appointment | null>(null);
 
   const history = useMemo(() => (
@@ -83,14 +81,6 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
     set_editing_client(false);
   };
 
-  const on_new_click = () => {
-    set_creating(true);
-  };
-
-  const on_new_close = () => {
-    set_creating(false);
-  };
-
   const on_filter_change = (value: string) => {
     set_filter(value as HistoryFilter);
   };
@@ -121,7 +111,6 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
       <PageHeader config={{ title: client.name }}>
         <WButton variant="outlined" on_click={on_back_click} label="Volver" />
         <WButton variant="outlined" on_click={on_edit_client_click} label="Editar" />
-        <WButton variant="contained" on_click={on_new_click} label="Nueva cita" />
       </PageHeader>
       <div className="client-info">
         {client.featured && <span className="featured" title="Destacado"><StarIcon /></span>}
@@ -161,7 +150,6 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
         )}
       </Flex.Item>
       <EditClientDialog client={editing_client ? client : null} on_close={on_edit_client_close} on_removed={on_back_click} />
-      <NewAppointmentDialog area={area} open={creating} initial={{ client_id: client._id }} on_close={on_new_close} />
       <EditAppointmentDialog appointment={editing} on_close={on_edit_close} />
     </Flex>
   );

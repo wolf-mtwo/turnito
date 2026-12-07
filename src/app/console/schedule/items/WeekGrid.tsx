@@ -64,10 +64,6 @@ const WeekGrid = ({ area }: WeekGridProps) => {
     navigate(ROUTE.APPOINTMENTS);
   };
 
-  const on_new_click = () => {
-    set_new_initial({});
-  };
-
   const on_new_close = () => {
     set_new_initial(null);
   };
@@ -112,7 +108,6 @@ const WeekGrid = ({ area }: WeekGridProps) => {
         on_next={on_next_click}
       >
         <WButton variant="outlined" on_click={on_view_appointments_click} label="Ver citas" />
-        <WButton variant="contained" on_click={on_new_click} label="Nueva cita" />
       </NavigationHeader>
       <Flex.Item>
         <div className="week-grid">

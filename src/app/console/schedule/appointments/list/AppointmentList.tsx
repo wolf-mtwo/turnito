@@ -16,6 +16,7 @@ interface AppointmentListProps {
   hide_columns?: AppointmentColumn[];
   on_select: (item: Appointment) => void;
   on_edit: (item: Appointment) => void;
+  on_complete?: (item: Appointment) => void;
 }
 
 const COLUMNS: { key: AppointmentColumn; label: string; width: string }[] = [
@@ -28,8 +29,10 @@ const COLUMNS: { key: AppointmentColumn; label: string; width: string }[] = [
   { key: 'actions', label: 'Acciones', width: '60px' },
 ];
 
-const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_edit }: AppointmentListProps) => {
-  const columns = COLUMNS.filter((column) => !hide_columns.includes(column.key));
+const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_edit, on_complete }: AppointmentListProps) => {
+  const columns = COLUMNS
+    .filter((column) => !hide_columns.includes(column.key))
+    .map((column) => (column.key === 'actions' && on_complete ? { ...column, width: '96px' } : column));
   const style = { '--appointment-columns': columns.map((column) => column.width).join(' ') } as CSSProperties;
 
   const render_item = (appointment: Appointment) => (
@@ -40,6 +43,7 @@ const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_ed
       columns={columns.map((column) => column.key)}
       on_select={on_select}
       on_edit={on_edit}
+      on_complete={on_complete}
     />
   );
 

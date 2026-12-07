@@ -31,7 +31,7 @@ const is_past = (day: WeekDay, slot: TimeSlot, gap: number, now: Date) => {
 const build_tooltip = (day: WeekDay, slot: TimeSlot, appointments: Appointment[], data: ScheduleData) => [
   `${day.label} ${slot.label}`,
   ...appointments.map((appointment) => (
-    `${data.client_map.get(appointment.client_id)?.name || '—'} – ${data.service_map.get(appointment.service_id)?.name || '—'}`
+    `${data.client_map.get(appointment.client_id)?.name || '—'} – ${data.collaborator_map.get(appointment.collaborator_id)?.name || '—'} – ${data.service_map.get(appointment.service_id)?.name || '—'}`
   )),
 ].join('\n');
 
@@ -40,6 +40,7 @@ const WeekTable = ({ week_days, time_slots, gap, data, on_cell_click }: WeekTabl
 
   const render_cell = (day: WeekDay, day_index: number, slot: TimeSlot) => {
     const appointments = appointments_in_slot(day.date, slot.key, gap, data.appointments);
+    const first = appointments[0];
     const base_class = get_day_class('hex', day, day_index) + (is_past(day, slot, gap, now) ? ' past' : '');
     return (
       <HexCell
@@ -48,6 +49,9 @@ const WeekTable = ({ week_days, time_slots, gap, data, on_cell_click }: WeekTabl
         slot={slot}
         class_name={base_class}
         count={appointments.length}
+        status={first?.status}
+        client_name={first ? data.client_map.get(first.client_id)?.name || '—' : undefined}
+        collaborator_name={first ? data.collaborator_map.get(first.collaborator_id)?.name : undefined}
         tooltip={build_tooltip(day, slot, appointments, data)}
         on_click={on_cell_click}
       />

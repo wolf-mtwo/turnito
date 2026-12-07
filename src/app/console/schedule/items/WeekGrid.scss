@@ -104,11 +104,28 @@
       opacity: 0.55;
     }
 
+    // grayscale by status: the darker, the further along the appointment is
     &.busy {
-      background-color: #9dbcf5;
+      background-color: #b3b3b3;
 
       &.white {
-        background-color: #b7cdf8;
+        background-color: #bfbfbf;
+      }
+
+      &.status-confirmed {
+        background-color: #6e6e6e;
+
+        .hex-content {
+          color: #ffffff;
+        }
+      }
+
+      &.status-completed {
+        background-color: #1c1c1c;
+
+        .hex-content {
+          color: #ffffff;
+        }
       }
     }
 
@@ -116,15 +133,51 @@
       background-color: rgba(0, 0, 0, 0.25);
     }
 
-    .hex-count {
+    .hex-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 80%;
+      line-height: 1.15;
+      text-align: center;
+      color: #1c1c1c;
+
+      span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    .hex-client {
       font-size: 0.8rem;
       font-weight: 700;
-      color: #1f3a68;
+    }
+
+    .hex-collaborator {
+      font-size: 0.65rem;
+      opacity: 0.75;
+    }
+
+    .hex-count {
+      // 75% larger than the collaborator line
+      font-size: calc(0.65rem * 1.75);
+      font-weight: 700;
     }
   }
 }
 
 .slot-appointments-dialog {
-  width: 760px;
+  width: 500px;
   max-width: 95vw;
+
+  // compact columns: time, client, collaborator, status, actions
+  .appointment-list {
+    .appointment-list-header,
+    .appointment-list-item {
+      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) 100px 72px;
+      gap: 8px;
+    }
+  }
 }

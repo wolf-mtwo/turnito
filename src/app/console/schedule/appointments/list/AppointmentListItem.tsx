@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Chip, IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 import { Appointment } from 'app/models/appointments.model';
 
@@ -16,11 +17,12 @@ interface AppointmentListItemProps {
   columns: AppointmentColumn[];
   on_select: (item: Appointment) => void;
   on_edit: (item: Appointment) => void;
+  on_complete?: (item: Appointment) => void;
 }
 
 const EMPTY = '—';
 
-const AppointmentListItem = ({ item, data, columns, on_select, on_edit }: AppointmentListItemProps) => {
+const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_complete }: AppointmentListItemProps) => {
   const status_chip = STATUS_CHIP[item.status] || STATUS_CHIP.booked;
 
   const on_click = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -33,15 +35,32 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit }: Appoin
     on_edit(item);
   };
 
+  const on_complete_click = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    on_complete?.(item);
+  };
+
+  const can_complete = !!on_complete && item.status !== 'completed' && item.status !== 'cancelled';
+
+  const collaborator_name = data.collaborator_map.get(item.collaborator_id)?.name || EMPTY;
+  const service_name = data.service_map.get(item.service_id)?.name || EMPTY;
+  // when the service column is hidden, show it as the collaborator subtitle
+  const show_service_under = !columns.includes('service');
+
   const cells: Record<AppointmentColumn, ReactNode> = {
     date: <span key="date">{format_date(item.date)}</span>,
     time: <span key="time" className="time">{format_time_range(item)}</span>,
     client: <span key="client">{data.client_map.get(item.client_id)?.name || EMPTY}</span>,
-    collaborator: <span key="collaborator">{data.collaborator_map.get(item.collaborator_id)?.name || EMPTY}</span>,
-    service: <span key="service">{data.service_map.get(item.service_id)?.name || EMPTY}</span>,
+    collaborator: show_service_under ? (
+      <span key="collaborator" className="collaborator">
+        <span className="title">{collaborator_name}</span>
+        <span className="subtitle">{service_name}</span>
+      </span>
+    ) : <span key="collaborator">{collaborator_name}</span>,
+    service: <span key="service">{service_name}</span>,
     status: (
       <span key="status">
-        <Chip size="small" label={status_chip.label} color={status_chip.color} />
+        <Chip size="small" className={`status-chip status-${item.status}`} label={status_chip.label} color={status_chip.color} />
       </span>
     ),
     actions: (
@@ -49,6 +68,11 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit }: Appoin
         <IconButton size="small" aria-label="Editar" onClick={on_edit_click}>
           <EditIcon />
         </IconButton>
+        {can_complete && (
+          <IconButton size="small" aria-label="Completar" title="Completar" onClick={on_complete_click}>
+            <CheckCircleIcon />
+          </IconButton>
+        )}
       </span>
     ),
   };
