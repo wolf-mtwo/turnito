@@ -8,6 +8,8 @@ import { routes as sales_point_routes } from './console/sales-points/FeatureRout
 import { routes as client_routes } from './console/clients/FeatureRoute';
 import { routes as schedule_routes } from './console/schedule/FeatureRoute';
 import { routes as specialty_routes } from './console/specialties/FeatureRoute';
+import { routes as service_routes } from './console/services/FeatureRoute';
+import { routes as collaborator_routes } from './console/collaborators/FeatureRoute';
 
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
@@ -22,6 +24,8 @@ const MAIN_OPTIONS: MenuOption[] = [
   // { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
   { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
   { key: 'specialties', label: 'Especialidades', uri: `${GENERIC.APP_BASE_URL}/specialties` },
+  { key: 'services', label: 'Servicios', uri: `${GENERIC.APP_BASE_URL}/services` },
+  { key: 'collaborators', label: 'Colaboradores', uri: `${GENERIC.APP_BASE_URL}/collaborators` },
 ];
 
 const HELPER_OPTIONS: MenuOption[] = [
@@ -46,6 +50,8 @@ const ConsoleRoutes = () => {
         {sales_point_routes(area)}
         {client_routes(area)}
         {specialty_routes(area)}
+        {service_routes(area)}
+        {collaborator_routes(area)}
       </Route>
     </Routes>
   );

@@ -1,0 +1,20 @@
+.service-list {
+  margin-bottom: 10px;
+
+  .service-list-header,
+  .service-list-item {
+    display: grid;
+    grid-template-columns: minmax(160px, 2fr) minmax(140px, 1.5fr) 90px 120px 120px 60px;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px;
+  }
+
+  .service-list-header {
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+}

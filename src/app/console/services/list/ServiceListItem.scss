@@ -1,0 +1,34 @@
+.service-list-item {
+  background-color: rgba(168, 168, 168, 0.2);
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(20, 20, 20, 0.137);
+  }
+
+  .name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .specialty {
+    min-width: 0;
+
+    .MuiChip-root {
+      max-width: 100%;
+      background-color: #dbe7fb;
+      color: #1f3a68;
+      font-weight: 500;
+    }
+  }
+
+  .price {
+    color: #1f4fbf;
+  }
+
+  .actions {
+    display: flex;
+  }
+}

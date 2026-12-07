@@ -1,0 +1,36 @@
+.collaborator-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: rgba(168, 168, 168, 0.2);
+  padding: 5px 10px;
+
+  &:hover {
+    background-color: rgba(20, 20, 20, 0.137);
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+
+    h2 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    p {
+      margin-top: -5px;
+      font-size: 0.7em;
+      color: #000;
+    }
+  }
+
+  .featured {
+    display: flex;
+    color: #000;
+  }
+
+  .actions {
+    display: flex;
+  }
+}
