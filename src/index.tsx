@@ -10,12 +10,12 @@ import './assets/styles/index.scss';
 
 const darkTheme = createTheme({
   palette: {
-    mode: 'dark',
+    // mode: 'dark',
     primary: {
-      main: '#12d4e2',
+      main: '#000000',
     },
     secondary: {
-      main: '#0e9773',
+      main: '#686868',
     },
   },
 });
