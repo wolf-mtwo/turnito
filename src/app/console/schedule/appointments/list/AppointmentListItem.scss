@@ -1,0 +1,24 @@
+.appointment-list-item {
+  background-color: rgba(168, 168, 168, 0.2);
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(20, 20, 20, 0.137);
+  }
+
+  > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .time {
+    color: #1f4fbf;
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+  }
+}

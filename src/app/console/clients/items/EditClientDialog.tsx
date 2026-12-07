@@ -15,6 +15,7 @@ import { ClientFormFields } from './ClientFormFields';
 interface EditClientDialogProps {
   client: Client | null;
   on_close: () => void;
+  on_removed?: () => void;
 }
 
 const DIALOG_HEADER = {
@@ -27,7 +28,7 @@ const DEFAULTS = {
   status: 'enabled' as const,
 };
 
-const EditClientDialog = ({ client, on_close }: EditClientDialogProps) => {
+const EditClientDialog = ({ client, on_close, on_removed }: EditClientDialogProps) => {
   const dispatch = useDispatch();
   const { item, set_item, on_string_change, on_checkbox_change } = useFormReducer<Partial<Client>>({});
 
@@ -57,6 +58,7 @@ const EditClientDialog = ({ client, on_close }: EditClientDialogProps) => {
   const on_remove = () => {
     if (client) dispatch(remove({ _id: client._id }));
     on_close();
+    on_removed?.();
   };
 
   return (

@@ -15,6 +15,7 @@ interface WSelectFieldProps {
   value?: string;
   placeholder?: string;
   options: WSelectFieldOption[];
+  allow_empty?: boolean; // the placeholder can be selected to clear the value
   disabled?: boolean;
   on_change: (event: WSelectFieldEvent) => void;
 }
@@ -30,6 +31,7 @@ const WSelectField = (parameters: WSelectFieldProps) => {
     value = '',
     placeholder = 'Seleccionar',
     options,
+    allow_empty = false,
     disabled = false,
     on_change,
   } = parameters;
@@ -45,7 +47,7 @@ const WSelectField = (parameters: WSelectFieldProps) => {
     <div className="w-select-field">
       {label && <label htmlFor={input_id}>{label}</label>}
       <select id={input_id} name={name} value={value} disabled={disabled} onChange={on_change}>
-        <option value="" disabled={true}>{placeholder}</option>
+        <option value="" disabled={!allow_empty}>{placeholder}</option>
         {options.map(render_option)}
       </select>
     </div>

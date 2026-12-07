@@ -1,0 +1,63 @@
+import React, { ReactNode } from 'react';
+import { Chip, IconButton } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+
+import { Appointment } from 'app/models/appointments.model';
+
+import { STATUS_CHIP, format_date, format_time_range } from '../../appointment.functions';
+import { ScheduleData } from '../../use_schedule_data';
+import type { AppointmentColumn } from './AppointmentList';
+
+import './AppointmentListItem.scss';
+
+interface AppointmentListItemProps {
+  item: Appointment;
+  data: ScheduleData;
+  columns: AppointmentColumn[];
+  on_select: (item: Appointment) => void;
+  on_edit: (item: Appointment) => void;
+}
+
+const EMPTY = '—';
+
+const AppointmentListItem = ({ item, data, columns, on_select, on_edit }: AppointmentListItemProps) => {
+  const status_chip = STATUS_CHIP[item.status] || STATUS_CHIP.booked;
+
+  const on_click = (event: React.MouseEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+    on_select(item);
+  };
+
+  const on_edit_click = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    on_edit(item);
+  };
+
+  const cells: Record<AppointmentColumn, ReactNode> = {
+    date: <span key="date">{format_date(item.date)}</span>,
+    time: <span key="time" className="time">{format_time_range(item)}</span>,
+    client: <span key="client">{data.client_map.get(item.client_id)?.name || EMPTY}</span>,
+    collaborator: <span key="collaborator">{data.collaborator_map.get(item.collaborator_id)?.name || EMPTY}</span>,
+    service: <span key="service">{data.service_map.get(item.service_id)?.name || EMPTY}</span>,
+    status: (
+      <span key="status">
+        <Chip size="small" label={status_chip.label} color={status_chip.color} />
+      </span>
+    ),
+    actions: (
+      <span key="actions" className="actions">
+        <IconButton size="small" aria-label="Editar" onClick={on_edit_click}>
+          <EditIcon />
+        </IconButton>
+      </span>
+    ),
+  };
+
+  return (
+    <div className="list-item appointment-list-item" onClick={on_click}>
+      {columns.map((column) => cells[column])}
+    </div>
+  );
+};
+
+export { AppointmentListItem };

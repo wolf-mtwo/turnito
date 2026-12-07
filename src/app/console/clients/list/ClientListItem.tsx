@@ -59,4 +59,4 @@ const ClientListItem = ({ item, on_select, on_edit }: ClientListItemProps) => {
   );
 };
 
-export { ClientListItem };
+export { ClientListItem, STATUS_CHIP };

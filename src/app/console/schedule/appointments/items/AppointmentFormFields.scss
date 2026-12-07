@@ -1,0 +1,19 @@
+.appointment-dialog {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.appointment-form-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+
+  .error {
+    color: #c62828;
+  }
+
+  .warning {
+    color: #b26a00;
+  }
+}

@@ -1,0 +1,44 @@
+.navigation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+
+  .navigation-header-text {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .navigation-header-title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 36px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .navigation-header-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navigation-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .navigation-header-arrows {
+    display: flex;
+    align-items: center;
+  }
+}

@@ -1,0 +1,51 @@
+.client-detail {
+  .client-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px 12px;
+
+    .featured {
+      display: flex;
+      color: #000;
+    }
+
+    .contact {
+      opacity: 0.8;
+    }
+  }
+
+  .client-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 0 16px 16px;
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      background-color: rgba(168, 168, 168, 0.2);
+      border-radius: 6px;
+
+      .summary-label {
+        font-size: 0.75em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.7;
+      }
+
+      .summary-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .client-history-filter {
+    padding: 0 16px;
+  }
+}

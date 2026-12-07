@@ -23,8 +23,8 @@ const MAIN_OPTIONS: MenuOption[] = [
   { key: 'schedule', label: 'Horario', uri: GENERIC.APP_BASE_URL },
   // { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
   { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
-  { key: 'specialties', label: 'Especialidades', uri: `${GENERIC.APP_BASE_URL}/specialties` },
   { key: 'services', label: 'Servicios', uri: `${GENERIC.APP_BASE_URL}/services` },
+  { key: 'specialties', label: 'Especialidades', uri: `${GENERIC.APP_BASE_URL}/specialties` },
   { key: 'collaborators', label: 'Colaboradores', uri: `${GENERIC.APP_BASE_URL}/collaborators` },
 ];
 
@@ -46,7 +46,7 @@ const ConsoleRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Console />}>
-        {schedule_routes()}
+        {schedule_routes(area)}
         {sales_point_routes(area)}
         {client_routes(area)}
         {specialty_routes(area)}
