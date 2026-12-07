@@ -26,7 +26,7 @@ const initialState: MenuState = {
   session_option: [],
   main_option: [HOME_OPTION],
   administration_option: [
-    { key: 'setting', label: 'Ajustes', uri: '/settings/schedule' },
+    { key: 'setting', label: 'Ajustes', uri: '/settings/business' },
     // { key: 'setting', label: 'Administración', uri: '/organizations/detail' },
   ],
   selected: null,

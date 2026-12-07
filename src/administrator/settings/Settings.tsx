@@ -17,7 +17,7 @@ interface SettingsProps {
 const Settings = ({ area }: SettingsProps) => {
   const [link, set_link] = useState(null);
   const [links] = useState([
-    { _id: '1', label: 'Información', icon: 'home', uri: 'detail' },
+    { _id: '1', label: 'Negocio', icon: 'home', uri: 'business' },
     { _id: '6', label: 'Horario', icon: 'schedule', uri: 'schedule' },
   ]);
 

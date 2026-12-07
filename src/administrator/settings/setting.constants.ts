@@ -4,9 +4,9 @@ export const AREA_UPDATE_TITLE = {
   description: 'generator',
 };
 
-export const AREA_DETAIL_TITLE = {
+export const BUSINESS_TITLE = {
   context: 'account',
-  title: 'configuración general',
+  title: 'negocio',
   description: 'generator',
 };
 
