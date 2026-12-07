@@ -10,7 +10,6 @@ import { routes as client_routes } from './console/clients/FeatureRoute';
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
 import { MenuOption, set_helper_options, set_main_option, set_session_option } from 'store/slices/global/menu.slice';
-import { NotFound } from 'administrator/not-found/NotFound';
 
 const SESSION_OPTIONS: MenuOption[] = [
   { key: 'shop', label: 'Punto de venta', uri: '/kiosk/point' },
@@ -42,7 +41,6 @@ const ConsoleRoutes = () => {
       <Route path="/" element={<Console />}>
         {sales_point_routes(area)}
         {client_routes(area)}
-        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
