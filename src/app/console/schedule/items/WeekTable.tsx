@@ -5,7 +5,7 @@ import { Appointment } from 'app/models/appointments.model';
 import { appointments_in_slot } from '../appointment.functions';
 import { TimeSlot, WeekDay, to_date_key } from '../schedule.functions';
 import { ScheduleData } from '../use_schedule_data';
-import { HexCell } from './HexCell';
+import { HexCell, HexEntry } from './HexCell';
 
 interface WeekTableProps {
   week_days: WeekDay[];
@@ -40,7 +40,11 @@ const WeekTable = ({ week_days, time_slots, gap, data, on_cell_click }: WeekTabl
 
   const render_cell = (day: WeekDay, day_index: number, slot: TimeSlot) => {
     const appointments = appointments_in_slot(day.date, slot.key, gap, data.appointments);
-    const first = appointments[0];
+    const entries: HexEntry[] = appointments.map((appointment) => ({
+      status: appointment.status,
+      client_name: data.client_map.get(appointment.client_id)?.name || '—',
+      collaborator_name: data.collaborator_map.get(appointment.collaborator_id)?.name,
+    }));
     const base_class = get_day_class('hex', day, day_index) + (is_past(day, slot, gap, now) ? ' past' : '');
     return (
       <HexCell
@@ -48,10 +52,7 @@ const WeekTable = ({ week_days, time_slots, gap, data, on_cell_click }: WeekTabl
         day={day}
         slot={slot}
         class_name={base_class}
-        count={appointments.length}
-        status={first?.status}
-        client_name={first ? data.client_map.get(first.client_id)?.name || '—' : undefined}
-        collaborator_name={first ? data.collaborator_map.get(first.collaborator_id)?.name : undefined}
+        entries={entries}
         tooltip={build_tooltip(day, slot, appointments, data)}
         on_click={on_cell_click}
       />

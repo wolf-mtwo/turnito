@@ -1,0 +1,45 @@
+.data-transfer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+
+  .data-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: rgba(168, 168, 168, 0.2);
+
+    h3 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.75;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+    }
+
+    .message {
+      font-size: 0.875rem;
+
+      &.error {
+        color: #b00020;
+      }
+    }
+
+    .file-input {
+      display: none;
+    }
+  }
+}

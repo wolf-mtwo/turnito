@@ -2,10 +2,12 @@ import React, { ReactNode } from 'react';
 import { Chip, IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 import { Appointment } from 'app/models/appointments.model';
 
 import { STATUS_CHIP, format_date, format_time_range } from '../../appointment.functions';
+import { format_minutes, to_date_key } from '../../schedule.functions';
 import { ScheduleData } from '../../use_schedule_data';
 import type { AppointmentColumn } from './AppointmentList';
 
@@ -21,6 +23,12 @@ interface AppointmentListItemProps {
 }
 
 const EMPTY = '—';
+
+// wa.me only accepts digits, including the country code
+const build_whatsapp_url = (phone: string, start: number) => {
+  const message = `Hola, no te olvides de tu cita a las ${format_minutes(start)}`;
+  return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+};
 
 const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_complete }: AppointmentListItemProps) => {
   const status_chip = STATUS_CHIP[item.status] || STATUS_CHIP.booked;
@@ -47,8 +55,21 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
   // when the service column is hidden, show it as the collaborator subtitle
   const show_service_under = !columns.includes('service');
 
+  const client_phone = data.client_map.get(item.client_id)?.phone?.replace(/\D/g, '') || '';
+
+  const on_notify_click = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    window.open(build_whatsapp_url(client_phone, item.start), '_blank', 'noopener,noreferrer');
+  };
+
+  const is_today = item.date === to_date_key(new Date());
+
   const cells: Record<AppointmentColumn, ReactNode> = {
-    date: <span key="date">{format_date(item.date)}</span>,
+    date: (
+      <span key="date">
+        {is_today ? <Chip size="small" className="today-chip" label={format_date(item.date)} /> : format_date(item.date)}
+      </span>
+    ),
     time: <span key="time" className="time">{format_time_range(item)}</span>,
     client: <span key="client">{data.client_map.get(item.client_id)?.name || EMPTY}</span>,
     collaborator: show_service_under ? (
@@ -73,6 +94,15 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
             <CheckCircleIcon />
           </IconButton>
         )}
+        <IconButton
+          size="small"
+          aria-label="Notificar por WhatsApp"
+          title={client_phone ? 'Notificar por WhatsApp' : 'El cliente no tiene teléfono'}
+          disabled={!client_phone}
+          onClick={on_notify_click}
+        >
+          <WhatsAppIcon />
+        </IconButton>
       </span>
     ),
   };

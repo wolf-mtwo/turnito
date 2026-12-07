@@ -9,7 +9,7 @@ import { Area } from 'administrator/models/area.model';
 import { Appointment } from 'app/models/appointments.model';
 
 import { APPOINTMENTS_HEADER, EMPTY_APPOINTMENTS_MESSAGE, ROUTE } from '../../constants';
-import { is_upcoming, sort_by_time } from '../../appointment.functions';
+import { is_from_today, sort_by_time } from '../../appointment.functions';
 import { ScheduleData, use_schedule_data } from '../../use_schedule_data';
 import { AppointmentList } from '../list/AppointmentList';
 import { EditAppointmentDialog } from './EditAppointmentDialog';
@@ -43,7 +43,7 @@ const GItems = ({ area }: GItemsProps) => {
   const items = useMemo(() => {
     const term = search.trim().toLowerCase();
     return data.appointments
-    .filter((appointment) => filter === 'all' || is_upcoming(appointment))
+    .filter((appointment) => filter === 'all' || is_from_today(appointment))
     .filter((appointment) => !term || match_search(appointment, data, term))
     .sort(sort_by_time);
   }, [data, search, filter]);

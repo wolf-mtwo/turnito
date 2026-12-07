@@ -67,6 +67,11 @@ const is_upcoming = (appointment: Appointment, now: Date = new Date()) => {
   return appointment.date > today || get_end(appointment) > now_minutes(now);
 };
 
+// whole current day counts, so today's earlier appointments stay listed
+const is_from_today = (appointment: Appointment, now: Date = new Date()) => (
+  is_active(appointment) && appointment.date >= to_date_key(now)
+);
+
 const format_date = (date: string) => {
   const [year, month, day] = date.split('-');
   return `${day}/${month}/${year}`;
@@ -77,6 +82,7 @@ export {
   STATUS_OPTIONS,
   is_active,
   is_upcoming,
+  is_from_today,
   get_end,
   overlaps,
   find_conflicts,

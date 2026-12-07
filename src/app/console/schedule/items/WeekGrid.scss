@@ -133,6 +133,11 @@
       background-color: rgba(0, 0, 0, 0.25);
     }
 
+    // several appointments share the slot: the hexagon turns to show the next one
+    &.flipping {
+      animation: hex-flip 0.6s ease-in-out;
+    }
+
     .hex-content {
       display: flex;
       flex-direction: column;
@@ -176,8 +181,18 @@
   .appointment-list {
     .appointment-list-header,
     .appointment-list-item {
-      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) 100px 72px;
+      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) 100px 108px;
       gap: 8px;
     }
+  }
+}
+
+@keyframes hex-flip {
+  0% {
+    transform: perspective(400px) rotateY(-90deg);
+  }
+
+  100% {
+    transform: perspective(400px) rotateY(0deg);
   }
 }

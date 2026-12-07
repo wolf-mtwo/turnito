@@ -10,6 +10,7 @@ import { routes as schedule_routes } from './console/schedule/FeatureRoute';
 import { routes as specialty_routes } from './console/specialties/FeatureRoute';
 import { routes as service_routes } from './console/services/FeatureRoute';
 import { routes as collaborator_routes } from './console/collaborators/FeatureRoute';
+import { routes as data_routes } from './console/data/FeatureRoute';
 
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
@@ -21,11 +22,13 @@ const SESSION_OPTIONS: MenuOption[] = [
 
 const MAIN_OPTIONS: MenuOption[] = [
   { key: 'schedule', label: 'Horario', uri: GENERIC.APP_BASE_URL },
+  { key: 'appointments', label: 'Citas', uri: `${GENERIC.APP_BASE_URL}/appointments` },
   // { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
   { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
   { key: 'services', label: 'Servicios', uri: `${GENERIC.APP_BASE_URL}/services` },
   { key: 'specialties', label: 'Especialidades', uri: `${GENERIC.APP_BASE_URL}/specialties` },
   { key: 'collaborators', label: 'Colaboradores', uri: `${GENERIC.APP_BASE_URL}/collaborators` },
+  { key: 'data', label: 'Ex/Import', uri: `${GENERIC.APP_BASE_URL}/data` },
 ];
 
 const HELPER_OPTIONS: MenuOption[] = [
@@ -52,6 +55,7 @@ const ConsoleRoutes = () => {
         {specialty_routes(area)}
         {service_routes(area)}
         {collaborator_routes(area)}
+        {data_routes()}
       </Route>
     </Routes>
   );
