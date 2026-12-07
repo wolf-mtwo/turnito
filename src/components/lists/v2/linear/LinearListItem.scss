@@ -1,6 +1,6 @@
 
 .linear-list-item {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(168, 168, 168, 0.2);
   padding: 5px 10px;
   h2 {
     margin: 0;
@@ -11,4 +11,8 @@
     font-size: 0.7em;
     color: rgba(255, 255, 255, 0.369);
   }
+}
+
+.linear-list-item:hover {
+  background-color: rgba(20, 20, 20, 0.137); 
 }

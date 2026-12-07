@@ -1,0 +1,42 @@
+.w-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    outline: none;
+
+    &:hover {
+      border-color: rgba(0, 0, 0, 0.6);
+    }
+
+    &:focus {
+      border-color: var(--default_color);
+      box-shadow: 0 0 0 1px var(--default_color);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
