@@ -6,6 +6,7 @@ import { Console } from './Console';
 
 import { routes as sales_point_routes } from './console/sales-points/FeatureRoute';
 import { routes as client_routes } from './console/clients/FeatureRoute';
+import { routes as schedule_routes } from './console/schedule/FeatureRoute';
 
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
@@ -39,6 +40,7 @@ const ConsoleRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Console />}>
+        {schedule_routes()}
         {sales_point_routes(area)}
         {client_routes(area)}
       </Route>

@@ -35,6 +35,10 @@ const SettingSchedule = () => {
     set_item({ ...item, gap: Number(event.target.value) });
   };
 
+  const on_day_hours_change = (event: WTextFieldEvent) => {
+    set_item({ ...item, day_hours: Number(event.target.value) });
+  };
+
   const on_work_days_change = (_event: React.MouseEvent<HTMLElement>, work_days: number[]) => {
     set_item({ ...item, work_days });
   };
@@ -46,6 +50,10 @@ const SettingSchedule = () => {
     }
     if (!item.gap || item.gap <= 0) {
       toast.danger('el intervalo debe ser mayor a 0');
+      return;
+    }
+    if (!item.day_hours || item.day_hours <= 0 || item.day_hours > 24) {
+      toast.danger('las horas laborales deben estar entre 1 y 24');
       return;
     }
     if (!item.work_days.length) {
@@ -64,6 +72,7 @@ const SettingSchedule = () => {
           <div className="setting-schedule">
             <WTextField name="start_hour" label="Hora de inicio" type="time" value={item.start_hour} on_change={on_start_hour_change} />
             <WTextField name="gap" label="Intervalo (minutos)" type="number" value={String(item.gap)} on_change={on_gap_change} />
+            <WTextField name="day_hours" label="Horas laborales por día" type="number" value={String(item.day_hours)} on_change={on_day_hours_change} />
             <div className="work-days">
               <label>Días laborales</label>
               <ToggleButtonGroup value={item.work_days} size="small" color="primary" onChange={on_work_days_change}>

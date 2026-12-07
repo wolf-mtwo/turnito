@@ -1,0 +1,101 @@
+// pointy-top honeycomb: rows overlap a quarter of the hex height, odd rows shift half a cell
+.week-grid {
+  --hex-width: 96px;
+  --hex-height: calc(var(--hex-width) * 1.1547);
+  --hex-tip: calc(var(--hex-height) / 4);
+  --hex-gap: 4px;
+  --label-width: 104px;
+
+  padding: 16px;
+  overflow: auto;
+
+  // auto margins keep it centered without clipping the left side when it overflows
+  .week-table {
+    width: max-content;
+    margin: 0 auto;
+  }
+
+  .grid-header {
+    display: flex;
+    gap: var(--hex-gap);
+    margin-bottom: 8px;
+    // leave room for the shifted odd rows
+    padding-right: calc((var(--hex-width) + var(--hex-gap)) / 2);
+
+    .day-label {
+      flex: 0 0 var(--hex-width);
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 4px 0;
+      border-radius: 4px;
+      background-color: #e6e6e6;
+
+      &.white {
+        background-color: #ffffff;
+      }
+
+      &.today {
+        color: var(--default_color);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .time-label {
+    flex: 0 0 var(--label-width);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .grid-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hex-gap);
+    height: var(--hex-height);
+
+    & + .grid-row {
+      margin-top: calc(var(--hex-gap) - var(--hex-tip));
+    }
+
+    &.odd .hex-cells {
+      margin-left: calc((var(--hex-width) + var(--hex-gap)) / 2);
+    }
+
+    .hex-cells {
+      display: flex;
+      gap: var(--hex-gap);
+      // outline for the clipped hexes so the white ones stay visible
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.35));
+    }
+  }
+
+  .hex {
+    width: var(--hex-width);
+    height: var(--hex-height);
+    clip-path: polygon(
+      50% 0,
+      100% var(--hex-tip),
+      100% calc(100% - var(--hex-tip)),
+      50% 100%,
+      0 calc(100% - var(--hex-tip)),
+      0 var(--hex-tip)
+    );
+    background-color: #e6e6e6;
+    transition: background-color 0.15s;
+
+    &.white {
+      background-color: #ffffff;
+    }
+
+    &.today {
+      background-color: #d0d0d0;
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.25);
+    }
+  }
+}

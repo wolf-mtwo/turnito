@@ -7,12 +7,14 @@ const STORAGE_KEY = 's_settings';
 interface ScheduleSettings {
   start_hour: string;
   gap: number;
+  day_hours: number;
   work_days: number[];
 }
 
 const DEFAULT_SCHEDULE_SETTINGS: ScheduleSettings = {
   start_hour: '08:00',
   gap: 30,
+  day_hours: 10,
   work_days: [1, 2, 3, 4, 5],
 };
 
