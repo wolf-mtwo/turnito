@@ -7,6 +7,7 @@ import { Console } from './Console';
 import { routes as sales_point_routes } from './console/sales-points/FeatureRoute';
 import { routes as client_routes } from './console/clients/FeatureRoute';
 import { routes as schedule_routes } from './console/schedule/FeatureRoute';
+import { routes as specialty_routes } from './console/specialties/FeatureRoute';
 
 import { Area } from 'administrator/models/area.model';
 import { GENERIC } from 'generics/constants';
@@ -20,6 +21,7 @@ const MAIN_OPTIONS: MenuOption[] = [
   { key: 'schedule', label: 'Horario', uri: GENERIC.APP_BASE_URL },
   // { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
   { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
+  { key: 'specialties', label: 'Especialidades', uri: `${GENERIC.APP_BASE_URL}/specialties` },
 ];
 
 const HELPER_OPTIONS: MenuOption[] = [
@@ -43,6 +45,7 @@ const ConsoleRoutes = () => {
         {schedule_routes()}
         {sales_point_routes(area)}
         {client_routes(area)}
+        {specialty_routes(area)}
       </Route>
     </Routes>
   );
