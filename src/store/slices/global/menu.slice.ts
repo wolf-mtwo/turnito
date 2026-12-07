@@ -18,7 +18,7 @@ interface MenuState {
   selected: MenuOption | null;
 }
 
-const HOME_OPTION: MenuOption = { key: 'home', label: 'Inicio', uri: GENERIC.APP_BASE_URL };
+const HOME_OPTION: MenuOption = { key: 'schedule', label: 'Horario', uri: GENERIC.APP_BASE_URL };
 
 const initialState: MenuState = {
   subtitle_options: [],
@@ -26,7 +26,7 @@ const initialState: MenuState = {
   session_option: [],
   main_option: [HOME_OPTION],
   administration_option: [
-    // { key: 'setting', label: 'Ajustes', uri: '/settings/detail' },
+    { key: 'setting', label: 'Ajustes', uri: '/settings/detail' },
     // { key: 'setting', label: 'Administración', uri: '/organizations/detail' },
   ],
   selected: null,

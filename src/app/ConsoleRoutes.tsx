@@ -17,7 +17,7 @@ const SESSION_OPTIONS: MenuOption[] = [
 ];
 
 const MAIN_OPTIONS: MenuOption[] = [
-  { key: 'home', label: 'Inicio', uri: GENERIC.APP_BASE_URL },
+  { key: 'schedule', label: 'Horario', uri: GENERIC.APP_BASE_URL },
   // { key: 'shopping_basket', label: 'Punto de ventas', uri: `${GENERIC.APP_BASE_URL}/sales-points` },
   { key: 'people', label: 'Clientes', uri: `${GENERIC.APP_BASE_URL}/clients` },
 ];
