@@ -20,3 +20,4 @@ export const ITEMS_HEADER = {
   description: 'lista de clientes',
 };
 export const EMPTY_LIST_MESSAGE = 'No existen clientes registrados';
+export const NEW_BUTTON_LABEL = 'Registrar nuevo cliente';

@@ -15,6 +15,7 @@ const useCrudPagination = <T>(service: PaginationService<T>, search_property: st
   const [items, set_items] = useState<T[]>([]);
   const [loading, set_loading] = useState(false);
   const page = useRef(0);
+  const last_search = useRef<string | null>(null);
 
   const load_page = useCallback((search: string | null, page: number) => {
     if (page === 0) return;
@@ -40,16 +41,22 @@ const useCrudPagination = <T>(service: PaginationService<T>, search_property: st
 
   const on_search = useCallback((search: string) => {
     page.current = 1;
+    last_search.current = search;
     load_page(search, page.current);
+  }, [load_page]);
+
+  const on_refresh = useCallback(() => {
+    page.current = 1;
+    load_page(last_search.current, page.current);
   }, [load_page]);
 
   const on_load_more = useCallback(() => {
     if (page.current === (items.length / PAGE_SIZE)) {
-      load_page(null, ++page.current);
+      load_page(last_search.current, ++page.current);
     }
   }, [items, load_page]);
 
-  return { items, loading, on_search, on_load_more };
+  return { items, loading, on_search, on_load_more, on_refresh };
 };
 
 export { useCrudPagination };
