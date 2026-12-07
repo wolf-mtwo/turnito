@@ -15,10 +15,10 @@ const WButton = (parameters: WButtonProps) => {
     throw new Error('parameters is undefined');
   }
 
-  const { variant = 'contained', type = 'button', size = 'small', on_click, label, disabled = false } = parameters;
+  const { variant = 'contained', type = 'button', on_click, label, disabled = false } = parameters;
 
   return (
-    <Button variant={variant} type={type} size={size} onClick={on_click} disabled={disabled}>
+    <Button variant={variant} type={type} onClick={on_click} disabled={disabled}>
       {label}
     </Button>
   );

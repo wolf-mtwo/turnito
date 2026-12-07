@@ -32,10 +32,12 @@ const Menu = () => {
 
   return (
     <HFlex size={DRAWER_SIZE} only={['mobile', 'computer', 'screen']}>
-      <Flex direction={Flex.V}>
+      <Flex direction={Flex.V} class_name="menu-drawer">
         <Flex.Scrap>
-          <DrawerToggle />
-          {area && <h3 className="administrator-title">{area.name}</h3>}
+          <div className="menu-header">
+            <DrawerToggle />
+            {area && <h3 className="menu-header-title">{area.name}</h3>}
+          </div>
           {<MenuList links={main_option} />}
 
           <h3 className="administrator-title">Administración</h3>

@@ -1,5 +1,17 @@
 .menu-drawer {
   width: 250px;
+  background-color: rgba(121, 121, 121, 0.08);
+}
+.menu-header {
+  display: flex;
+  align-items: center;
+
+  .menu-header-title {
+    margin: 0 10px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 .administrator-title {
   margin: 10px;

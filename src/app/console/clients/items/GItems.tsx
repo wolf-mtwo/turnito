@@ -5,7 +5,7 @@ import { BUTTON_LABELS } from 'components/generics/v2';
 import { Flex } from 'components/grids/v5';
 import { LinearList } from 'components/lists/v2';
 import { Search } from 'components/elements/v2';
-import { ContentTitle, EmptyInfo } from 'components/titles/v3';
+import { EmptyInfo, PageHeader } from 'components/titles/v3';
 import { WButton } from 'components/forms/v3';
 import { InfiniteScroll } from 'components/scroll/v1';
 import { useCrudPagination } from 'generics/functions/crud/v1';
@@ -33,10 +33,11 @@ const GItems = ({ area }: GItemsProps) => {
 
   return (
     <Flex class_name="text-separator">
-      <ContentTitle config={ITEMS_HEADER} />
+      <PageHeader config={ITEMS_HEADER}>
+        <WButton variant="contained" on_click={on_create} label={BUTTON_LABELS.NEW} />
+      </PageHeader>
       <Flex.Buttoms>
         <Search on_search={on_search} />
-        <WButton variant="contained" on_click={on_create} label={BUTTON_LABELS.NEW} />
       </Flex.Buttoms>
       <Flex.Item>
         {(items.length === 0 && !loading) && <EmptyInfo description={EMPTY_LIST_MESSAGE} />}

@@ -13,7 +13,6 @@
     &:hover {
       background-color: rgba(255, 255, 255, 0.171);
       color: rgb(255, 255, 255) !important;
-      text-shadow: var(--tron_glow_strong);
     }
   }
 
@@ -25,7 +24,5 @@
   .active {
     border-left-style: solid;
     color: rgb(255, 255, 255);
-    text-shadow: var(--tron_glow_strong);
-    box-shadow: inset 3px 0 8px -4px var(--tron_cyan);
   }
 }

@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 
 import { BUTTON_LABELS, RemoveDialog } from 'components/generics/v2';
 import { toast } from 'generics/services/v4';
-import { ContentTitle } from 'components/titles/v3';
+import { PageHeader } from 'components/titles/v3';
 import { Flex } from 'components/grids/v5';
 import { useFormReducer } from 'generics/functions/forms/v2';
 import { useCrudNavigation } from 'generics/functions/crud/v1';
@@ -70,7 +70,7 @@ const GItem = ({ area }: GItemProps) => {
 
   return (
     <Flex class_name="text-separator">
-      <ContentTitle config={ITEM_HEADER} />
+      <PageHeader config={ITEM_HEADER} />
       <Flex.Item>
         <Flex.Content>
           <WTextField name="name" label="Nombre" value={item.name} onChange={on_string_change} />
