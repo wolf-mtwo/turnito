@@ -2,6 +2,9 @@ import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginSass } from '@rsbuild/plugin-sass';
 
+// github pages serves the app from /<repo>/, set BASE_PATH there
+const base_path = process.env.BASE_PATH || '/';
+
 // Docs: https://rsbuild.rs/config/
 export default defineConfig({
   html: {
@@ -25,8 +28,8 @@ export default defineConfig({
     },
     favicon: './public/favicon.ico',
     tags: [
-      { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.json' } },
-      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/logo192.png' } },
+      { tag: 'link', attrs: { rel: 'manifest', href: 'manifest.json' } },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: 'logo192.png' } },
     ],
   },
   plugins: [
@@ -43,6 +46,7 @@ export default defineConfig({
     },
   },
   server: {
+    base: base_path,
     host: '0.0.0.0',
     port: 20020,
     historyApiFallback: true,

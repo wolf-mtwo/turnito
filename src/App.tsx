@@ -16,6 +16,8 @@ import { AccountRoutes } from './administrator/accounts/AccountRoutes';
 // import { ConfigurationRoutes } from './administrator/organizations/ConfigurationRoutes';
 import { HomeRoutes } from 'app/home/HomeRoutes';
 
+const ROUTER_BASENAME = process.env.BASE_URL || '/';
+
 const App = () => {
   const { loading } = useSelector((state: any) => state.loading);
 
@@ -24,7 +26,7 @@ const App = () => {
       <Toaster />
       <Account />
       <Dimmer active={loading}>
-        <BrowserRouter>
+        <BrowserRouter basename={ROUTER_BASENAME}>
           <HomeRoutes />
           <ConsoleRoutes />
 
