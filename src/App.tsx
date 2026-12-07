@@ -15,6 +15,7 @@ import { AccountRoutes } from './administrator/accounts/AccountRoutes';
 // import { SettingRoutes } from './administrator/settings/SettingRoutes';
 // import { ConfigurationRoutes } from './administrator/organizations/ConfigurationRoutes';
 import { HomeRoutes } from 'app/home/HomeRoutes';
+import { SettingRoutes } from 'administrator/settings/SettingRoutes';
 
 const ROUTER_BASENAME = process.env.BASE_URL || '/';
 
@@ -32,8 +33,8 @@ const App = () => {
 
           <AuthRoutes />
           <AccountRoutes />
-          {/* <SettingRoutes />
-          <ConfigurationRoutes /> */}
+          <SettingRoutes />
+          {/* <ConfigurationRoutes /> */}
         </BrowserRouter>
       </Dimmer>
     </Screen>

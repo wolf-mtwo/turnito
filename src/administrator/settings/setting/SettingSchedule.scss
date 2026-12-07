@@ -1,0 +1,17 @@
+.setting-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+
+  .work-days {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  }
+}
