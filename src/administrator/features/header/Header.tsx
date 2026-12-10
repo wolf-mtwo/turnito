@@ -51,7 +51,7 @@ const Header = () => {
         {account && <AreaSelector />}
         {!account && <Button variant="outlined" onClick={on_register}>Uneté</Button>}
         {!account && <Button variant="contained" onClick={on_login}>Iniciar session</Button>}
-        {account && <AccountMenu />}
+        {account && !GENERIC.IS_SERVERLESS && <AccountMenu />}
       </HeaderButtons>
     </HeaderContainer>
   );
