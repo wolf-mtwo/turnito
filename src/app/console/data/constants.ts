@@ -11,4 +11,5 @@ export const ITEMS_HEADER = {
 
 export const EXPORT_FILE_PREFIX = 'turnito';
 export const EXPORT_APP = 'turnito';
+// bump when the stored data shape changes, so older apps refuse newer files
 export const EXPORT_VERSION = 1;
