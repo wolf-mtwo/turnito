@@ -15,10 +15,14 @@ export const drawerSlice = createSlice({
     toggle_drawer: (state) => {
       state.visible = !state.visible;
     },
+    close_drawer: (state) => {
+      state.visible = false;
+    },
   },
 });
 
 export const {
   toggle_drawer,
+  close_drawer,
 } = drawerSlice.actions;
 export default drawerSlice.reducer;
