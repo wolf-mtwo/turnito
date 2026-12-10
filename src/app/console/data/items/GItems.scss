@@ -41,5 +41,17 @@
     .file-input {
       display: none;
     }
+
+    @media (max-width: 480px) {
+      padding: 14px;
+
+      .message {
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    gap: 10px;
   }
 }

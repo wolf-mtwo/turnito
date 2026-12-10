@@ -31,4 +31,33 @@
   .actions {
     display: flex;
   }
+
+  // card layout: name and actions on top, details below
+  @media (max-width: 720px) {
+    margin-bottom: 4px;
+    border-radius: 6px;
+    align-items: center;
+
+    .name {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .actions {
+      order: 1;
+    }
+
+    .specialty,
+    .duration,
+    .price,
+    .status {
+      order: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .specialty {
+      flex: 1 1 100%;
+    }
+  }
 }

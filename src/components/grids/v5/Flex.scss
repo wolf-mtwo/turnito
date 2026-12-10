@@ -36,6 +36,11 @@
   display: flex;
   flex-direction: row;
   gap: 10px;
+
+  @media (max-width: 720px) {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
 }
 .grid-start {
   text-align: start;

@@ -44,9 +44,9 @@ const ServiceListItem = ({ item, specialty, on_select, on_edit }: ServiceListIte
       <span className="specialty">
         {specialty ? <Chip size="small" label={specialty.name} /> : '—'}
       </span>
-      <span>{`${item.duration} min`}</span>
+      <span className="duration">{`${item.duration} min`}</span>
       <span className="price">{format_price(item.price)}</span>
-      <span>
+      <span className="status">
         <Chip size="small" label={status_chip.label} color={status_chip.color} />
       </span>
       <span className="actions">

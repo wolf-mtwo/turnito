@@ -66,21 +66,21 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
 
   const cells: Record<AppointmentColumn, ReactNode> = {
     date: (
-      <span key="date">
+      <span key="date" className="date">
         {is_today ? <Chip size="small" className="today-chip" label={format_date(item.date)} /> : format_date(item.date)}
       </span>
     ),
     time: <span key="time" className="time">{format_time_range(item)}</span>,
-    client: <span key="client">{data.client_map.get(item.client_id)?.name || EMPTY}</span>,
+    client: <span key="client" className="client">{data.client_map.get(item.client_id)?.name || EMPTY}</span>,
     collaborator: show_service_under ? (
-      <span key="collaborator" className="collaborator">
+      <span key="collaborator" className="collaborator with-service">
         <span className="title">{collaborator_name}</span>
         <span className="subtitle">{service_name}</span>
       </span>
-    ) : <span key="collaborator">{collaborator_name}</span>,
-    service: <span key="service">{service_name}</span>,
+    ) : <span key="collaborator" className="collaborator">{collaborator_name}</span>,
+    service: <span key="service" className="service">{service_name}</span>,
     status: (
-      <span key="status">
+      <span key="status" className="status">
         <Chip size="small" className={`status-chip status-${item.status}`} label={status_chip.label} color={status_chip.color} />
       </span>
     ),

@@ -31,4 +31,15 @@
       display: flex;
     }
   }
+
+  @media (max-width: 480px) {
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+
+    h2 {
+      font-size: 18px;
+      overflow-wrap: anywhere;
+    }
+  }
 }

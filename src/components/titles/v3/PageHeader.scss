@@ -26,4 +26,19 @@
     gap: 8px;
     flex-shrink: 0;
   }
+
+  // actions drop below the title instead of squeezing it
+  @media (max-width: 480px) {
+    flex-wrap: wrap;
+    padding: 10px;
+
+    .page-header-title {
+      font-size: 1.25rem;
+    }
+
+    .page-header-actions {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+    }
+  }
 }

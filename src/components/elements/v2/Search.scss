@@ -20,4 +20,10 @@
     outline: none;
     background-color: #000000ae;
   }
+
+  // fill the toolbar row on small screens
+  @media (max-width: 720px) {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
 }

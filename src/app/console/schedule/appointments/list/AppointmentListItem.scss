@@ -18,7 +18,7 @@
     font-weight: 600;
   }
 
-  .collaborator {
+  .collaborator.with-service {
     display: flex;
     flex-direction: column;
     line-height: 1.2;
@@ -48,6 +48,45 @@
 
   .actions {
     display: flex;
+  }
+
+  // card layout: date, time, status and actions on top, names below
+  @media (max-width: 720px) {
+    margin-bottom: 4px;
+    border-radius: 6px;
+
+    > span {
+      white-space: normal;
+    }
+
+    .date,
+    .time,
+    .status {
+      order: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .actions {
+      order: 1;
+      margin-left: auto;
+    }
+
+    .client,
+    .collaborator,
+    .service {
+      order: 2;
+      flex: 1 1 100%;
+    }
+
+    .client {
+      font-weight: 600;
+    }
+
+    .collaborator,
+    .service {
+      font-size: 0.875rem;
+    }
   }
 
   // grayscale by status, matching the week grid
