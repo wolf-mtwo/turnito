@@ -1,0 +1,12 @@
+.setting-business {
+  padding: 0 16px 16px;
+
+  .setting-business-text {
+    margin: 0 0 16px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 10px 10px;
+  }
+}

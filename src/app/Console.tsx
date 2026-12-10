@@ -8,6 +8,7 @@ import { Session } from 'administrator/features/auth/session/Session';
 
 import { Header } from '../administrator/features/header/Header';
 import { Menu } from '../administrator/features/header/Menu';
+import { BusinessWelcomeDialog } from './console/business/BusinessWelcomeDialog';
 
 const Console = () => {
   const { area } = useSelector((state: any) => state.apps);
@@ -26,6 +27,7 @@ const Console = () => {
           <Header />
           <Flex.Item>
             {area && <Outlet />}
+            {area && <BusinessWelcomeDialog />}
           </Flex.Item>
         </Flex>
       </Flex.Item>
