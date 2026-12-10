@@ -48,7 +48,7 @@ const BusinessWelcomeDialog = () => {
         <ContentTitle config={DIALOG_HEADER} />
         <Flex.Scrap class_name="form-scrap">
           <p className="welcome-text">
-            Carga especialidades, servicios, colaboradores y clientes de ejemplo. Luego puedes editarlos o cargar otro desde Ajustes · Negocio.
+            Turnito es una app open source para agendar citas y reservar turnos online.
           </p>
           <BusinessTemplateCards on_applied={close} />
         </Flex.Scrap>
