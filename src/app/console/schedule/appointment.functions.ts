@@ -1,5 +1,8 @@
 import { Appointment, AppointmentStatus } from 'app/models/appointments.model';
 
+import { Service } from 'app/models/services.model';
+
+import { CURRENCY } from '../services/constants';
 import { format_minutes, to_date_key } from './schedule.functions';
 
 type ChipColor = 'default' | 'info' | 'success' | 'error' | 'warning';
@@ -77,6 +80,58 @@ const format_date = (date: string) => {
   return `${day}/${month}/${year}`;
 };
 
+const PRICE_FORMAT = new Intl.NumberFormat('es-BO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+const format_price = (price: number) => `${CURRENCY} ${PRICE_FORMAT.format(price || 0)}`;
+
+const is_paid = (appointment: Pick<Appointment, 'paid_price'>) => typeof appointment.paid_price === 'number';
+
+// whole percent difference of the charged amount against the list price
+const price_change_percent = (list_price: number, paid_price: number) => (
+  list_price > 0 ? Math.round(((paid_price - list_price) / list_price) * 100) : 0
+);
+
+const format_price_change = (list_price: number, paid_price: number) => {
+  const percent = price_change_percent(list_price, paid_price);
+  if (percent === 0) return '';
+  return percent > 0 ? `(+${percent}%)` : `(${percent}%)`;
+};
+
+// e.g. "Bs 95 (-5%)", empty when the cita is not paid
+const format_payment = (appointment: Appointment) => {
+  if (!is_paid(appointment)) return '';
+  const paid_price = appointment.paid_price as number;
+  const change = format_price_change(appointment.list_price ?? paid_price, paid_price);
+  return change ? `${format_price(paid_price)} ${change}` : format_price(paid_price);
+};
+
+interface AppointmentTotals {
+  total: number;
+  completed: number;
+  paid: number;
+  collected: number;
+  discount: number;
+}
+
+const summarize_appointments = (appointments: Appointment[]): AppointmentTotals => (
+  appointments.reduce((totals, item) => {
+    const paid = is_paid(item);
+    const paid_price = item.paid_price || 0;
+    return {
+      total: totals.total + 1,
+      completed: totals.completed + (item.status === 'completed' ? 1 : 0),
+      paid: totals.paid + (paid ? 1 : 0),
+      collected: totals.collected + paid_price,
+      discount: totals.discount + (paid ? (item.list_price ?? paid_price) - paid_price : 0),
+    };
+  }, { total: 0, completed: 0, paid: 0, collected: 0, discount: 0 })
+);
+
+// what a completed cita brought in: the charged amount, or the service price if it was never paid
+const appointment_income = (appointment: Appointment, service?: Service) => (
+  is_paid(appointment) ? appointment.paid_price as number : service?.price || 0
+);
+
 export {
   STATUS_CHIP,
   STATUS_OPTIONS,
@@ -90,5 +145,11 @@ export {
   sort_by_time,
   format_time_range,
   format_date,
+  format_price,
+  format_price_change,
+  format_payment,
+  is_paid,
+  summarize_appointments,
+  appointment_income,
 };
-export type { AppointmentConflicts };
+export type { AppointmentConflicts, AppointmentTotals };

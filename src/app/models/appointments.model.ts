@@ -11,6 +11,9 @@ export interface Appointment {
   duration: number; // minutes, copied from the service when booked
   status: AppointmentStatus;
   notes?: string;
+  list_price?: number; // service price when the cita was paid
+  paid_price?: number; // amount actually charged
+  paid_at?: string;
   created_at: string;
   updated_at: string;
 }

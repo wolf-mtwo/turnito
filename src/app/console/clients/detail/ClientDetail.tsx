@@ -8,11 +8,13 @@ import { WButton, WToggleButtonGroup } from 'components/forms/v3';
 import { EmptyInfo, PageHeader } from 'components/titles/v3';
 import { Area } from 'administrator/models/area.model';
 import { Appointment } from 'app/models/appointments.model';
-import { is_upcoming, sort_by_time, format_date, format_time_range } from 'app/console/schedule/appointment.functions';
+import {
+  appointment_income, format_date, format_price, format_time_range, is_upcoming, sort_by_time, summarize_appointments,
+} from 'app/console/schedule/appointment.functions';
 import { use_schedule_data } from 'app/console/schedule/use_schedule_data';
 import { AppointmentList } from 'app/console/schedule/appointments/list/AppointmentList';
 import { EditAppointmentDialog } from 'app/console/schedule/appointments/items/EditAppointmentDialog';
-import { CURRENCY } from 'app/console/services/constants';
+import { AppointmentSummary } from 'app/console/schedule/appointments/summary/AppointmentSummary';
 
 import { ROUTE } from '../constants';
 import { EditClientDialog } from '../items/EditClientDialog';
@@ -59,14 +61,16 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
   const summary = useMemo(() => {
     const completed = history.filter((item) => item.status === 'completed');
     const next = history.filter((item) => is_upcoming(item)).sort(sort_by_time)[0];
-    const spent = completed.reduce((total, item) => total + (data.service_map.get(item.service_id)?.price || 0), 0);
-    return {
-      total: history.length,
-      completed: completed.length,
-      missed: history.filter((item) => item.status === 'cancelled' || item.status === 'no_show').length,
-      next: next ? `${format_date(next.date)} ${format_time_range(next)}` : '—',
-      spent: `${CURRENCY} ${spent.toLocaleString('es-BO')}`,
-    };
+    const spent = completed.reduce((total, item) => total + appointment_income(item, data.service_map.get(item.service_id)), 0);
+    const missed = history.filter((item) => item.status === 'cancelled' || item.status === 'no_show').length;
+    return [
+      { label: 'Citas', value: history.length },
+      { label: 'Completadas', value: completed.length },
+      { label: 'Canceladas / no asistió', value: missed },
+      { label: 'Próxima cita', value: next ? `${format_date(next.date)} ${format_time_range(next)}` : '—' },
+      { label: 'Total gastado', value: format_price(spent) },
+      { label: 'Descuentos', value: format_price(summarize_appointments(history).discount) },
+    ];
   }, [history, data.service_map]);
 
   const on_back_click = () => {
@@ -118,28 +122,7 @@ const ClientDetail = ({ area }: ClientDetailProps) => {
         {client.phone && <span className="contact">{client.phone}</span>}
         {client.email && <span className="contact">{client.email}</span>}
       </div>
-      <div className="client-summary">
-        <div className="summary-item">
-          <span className="summary-label">Citas</span>
-          <span className="summary-value">{summary.total}</span>
-        </div>
-        <div className="summary-item">
-          <span className="summary-label">Completadas</span>
-          <span className="summary-value">{summary.completed}</span>
-        </div>
-        <div className="summary-item">
-          <span className="summary-label">Canceladas / no asistió</span>
-          <span className="summary-value">{summary.missed}</span>
-        </div>
-        <div className="summary-item">
-          <span className="summary-label">Próxima cita</span>
-          <span className="summary-value">{summary.next}</span>
-        </div>
-        <div className="summary-item">
-          <span className="summary-label">Total gastado</span>
-          <span className="summary-value">{summary.spent}</span>
-        </div>
-      </div>
+      <AppointmentSummary entries={summary} />
       <div className="client-history-filter">
         <WToggleButtonGroup value={filter} options={FILTER_OPTIONS} on_change={on_filter_change} />
       </div>

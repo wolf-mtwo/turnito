@@ -8,7 +8,7 @@ import { AppointmentListItem } from './AppointmentListItem';
 
 import './AppointmentList.scss';
 
-type AppointmentColumn = 'date' | 'time' | 'client' | 'collaborator' | 'service' | 'status' | 'actions';
+type AppointmentColumn = 'date' | 'time' | 'client' | 'collaborator' | 'service' | 'payment' | 'status' | 'actions';
 
 interface AppointmentListProps {
   items?: Appointment[];
@@ -17,6 +17,8 @@ interface AppointmentListProps {
   on_select: (item: Appointment) => void;
   on_edit: (item: Appointment) => void;
   on_complete?: (item: Appointment) => void;
+  // when given, the actions column only shows the pay button
+  on_pay?: (item: Appointment) => void;
 }
 
 const COLUMNS: { key: AppointmentColumn; label: string; width: string }[] = [
@@ -25,14 +27,20 @@ const COLUMNS: { key: AppointmentColumn; label: string; width: string }[] = [
   { key: 'client', label: 'Cliente', width: 'minmax(120px, 1.5fr)' },
   { key: 'collaborator', label: 'Colaborador', width: 'minmax(120px, 1.5fr)' },
   { key: 'service', label: 'Servicio', width: 'minmax(120px, 1.5fr)' },
+  { key: 'payment', label: 'Pago', width: '130px' },
   { key: 'status', label: 'Estado', width: '120px' },
   { key: 'actions', label: 'Acciones', width: '96px' },
 ];
 
-const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_edit, on_complete }: AppointmentListProps) => {
+const actions_width = (has_complete: boolean, has_pay: boolean) => {
+  if (has_pay) return '108px';
+  return has_complete ? '132px' : '96px';
+};
+
+const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_edit, on_complete, on_pay }: AppointmentListProps) => {
   const columns = COLUMNS
     .filter((column) => !hide_columns.includes(column.key))
-    .map((column) => (column.key === 'actions' && on_complete ? { ...column, width: '132px' } : column));
+    .map((column) => (column.key === 'actions' ? { ...column, width: actions_width(!!on_complete, !!on_pay) } : column));
   const style = { '--appointment-columns': columns.map((column) => column.width).join(' ') } as CSSProperties;
 
   const render_item = (appointment: Appointment) => (
@@ -44,6 +52,7 @@ const AppointmentList = ({ items = [], data, hide_columns = [], on_select, on_ed
       on_select={on_select}
       on_edit={on_edit}
       on_complete={on_complete}
+      on_pay={on_pay}
     />
   );
 

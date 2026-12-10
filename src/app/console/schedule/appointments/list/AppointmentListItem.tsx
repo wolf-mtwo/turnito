@@ -1,12 +1,12 @@
 import React, { ReactNode } from 'react';
-import { Chip, IconButton } from '@mui/material';
+import { Button, Chip, IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 import { Appointment } from 'app/models/appointments.model';
 
-import { STATUS_CHIP, format_date, format_time_range } from '../../appointment.functions';
+import { STATUS_CHIP, format_date, format_payment, format_price, format_time_range, is_paid } from '../../appointment.functions';
 import { format_minutes, to_date_key } from '../../schedule.functions';
 import { ScheduleData } from '../../use_schedule_data';
 import type { AppointmentColumn } from './AppointmentList';
@@ -20,6 +20,7 @@ interface AppointmentListItemProps {
   on_select: (item: Appointment) => void;
   on_edit: (item: Appointment) => void;
   on_complete?: (item: Appointment) => void;
+  on_pay?: (item: Appointment) => void;
 }
 
 const EMPTY = '—';
@@ -30,7 +31,7 @@ const build_whatsapp_url = (phone: string, start: number) => {
   return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 };
 
-const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_complete }: AppointmentListItemProps) => {
+const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_complete, on_pay }: AppointmentListItemProps) => {
   const status_chip = STATUS_CHIP[item.status] || STATUS_CHIP.booked;
 
   const on_click = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -48,6 +49,11 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
     on_complete?.(item);
   };
 
+  const on_pay_click = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    on_pay?.(item);
+  };
+
   const can_complete = !!on_complete && item.status !== 'completed' && item.status !== 'cancelled';
 
   const collaborator_name = data.collaborator_map.get(item.collaborator_id)?.name || EMPTY;
@@ -63,6 +69,7 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
   };
 
   const is_today = item.date === to_date_key(new Date());
+  const paid = is_paid(item);
 
   const cells: Record<AppointmentColumn, ReactNode> = {
     date: (
@@ -79,12 +86,24 @@ const AppointmentListItem = ({ item, data, columns, on_select, on_edit, on_compl
       </span>
     ) : <span key="collaborator" className="collaborator">{collaborator_name}</span>,
     service: <span key="service" className="service">{service_name}</span>,
+    payment: <span key="payment" className={paid ? 'payment paid' : 'payment'}>{format_payment(item) || EMPTY}</span>,
     status: (
       <span key="status" className="status">
         <Chip size="small" className={`status-chip status-${item.status}`} label={status_chip.label} color={status_chip.color} />
       </span>
     ),
-    actions: (
+    actions: on_pay ? (
+      <span key="actions" className="actions">
+        <Button
+          size="small"
+          variant={paid ? 'outlined' : 'contained'}
+          title={paid ? format_payment(item) : 'Registrar pago'}
+          onClick={on_pay_click}
+        >
+          {paid ? format_price(item.paid_price as number) : 'Pagar'}
+        </Button>
+      </span>
+    ) : (
       <span key="actions" className="actions">
         <IconButton size="small" aria-label="Editar" onClick={on_edit_click}>
           <EditIcon />

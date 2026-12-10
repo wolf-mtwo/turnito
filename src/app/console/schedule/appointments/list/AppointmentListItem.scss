@@ -40,6 +40,16 @@
     }
   }
 
+  .payment {
+    opacity: 0.6;
+
+    &.paid {
+      opacity: 1;
+      color: #1f4fbf;
+      font-weight: 600;
+    }
+  }
+
   .today-chip {
     background-color: #2e7d32;
     color: #ffffff;
@@ -61,6 +71,7 @@
 
     .date,
     .time,
+    .payment,
     .status {
       order: 1;
       display: flex;
