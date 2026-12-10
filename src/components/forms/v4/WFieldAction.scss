@@ -1,0 +1,15 @@
+.w-field-action {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+
+  .field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .action {
+    flex-shrink: 0;
+  }
+}

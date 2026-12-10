@@ -19,6 +19,7 @@ interface NewClientDialogProps {
   area: Area;
   on_created?: (client: Client) => void;
   label?: string;
+  variant?: 'text' | 'outlined' | 'contained';
 }
 
 const DIALOG_HEADER = {
@@ -31,7 +32,7 @@ const INITIAL_FORM = {
   status: 'enabled' as ClientStatus,
 };
 
-const NewClientDialog = ({ area, on_created, label = NEW_BUTTON_LABEL }: NewClientDialogProps) => {
+const NewClientDialog = ({ area, on_created, label = NEW_BUTTON_LABEL, variant = 'contained' }: NewClientDialogProps) => {
   const dispatch = useDispatch();
   const [open, set_open] = useState(false);
   const { item, set_item, on_string_change, on_checkbox_change } = useFormReducer<Partial<Client>>({ area_id: area._id, ...INITIAL_FORM });
@@ -74,7 +75,7 @@ const NewClientDialog = ({ area, on_created, label = NEW_BUTTON_LABEL }: NewClie
 
   return (
     <>
-      <WButton variant="contained" on_click={on_open_click} label={label} />
+      <WButton variant={variant} on_click={on_open_click} label={label} />
       <Modal open={open} onClose={on_close}>
         <Flex class_name="dialog-generic-flex text-separator">
           <ContentTitle config={DIALOG_HEADER} />

@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { ReactNode, useMemo } from 'react';
 
-import { WSelectField, WTextField } from 'components/forms/v4';
+import { WFieldAction, WSelectField, WTextField } from 'components/forms/v4';
 
 import { STATUS_OPTIONS } from '../../appointment.functions';
 import { build_time_slots, format_minutes } from '../../schedule.functions';
@@ -10,6 +10,13 @@ import { AppointmentForm } from './appointment.form';
 
 import './AppointmentFormFields.scss';
 
+// buttons next to the selects to create the missing option on the fly
+interface AppointmentCreateActions {
+  client?: ReactNode;
+  service?: ReactNode;
+  collaborator?: ReactNode;
+}
+
 interface AppointmentFormFieldsProps {
   item: AppointmentForm;
   data: ScheduleData;
@@ -18,6 +25,9 @@ interface AppointmentFormFieldsProps {
   on_string_change: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
   on_start_change: (event: React.ChangeEvent<HTMLSelectElement>) => void;
   on_specialty_change: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  // the slot already sets date and time, status stays as booked
+  hide_slot_fields?: boolean;
+  create_actions?: AppointmentCreateActions;
 }
 
 // only enabled options, plus the selected one so editing an old cita still shows it
@@ -33,6 +43,8 @@ const AppointmentFormFields = ({
   on_string_change,
   on_start_change,
   on_specialty_change,
+  hide_slot_fields = false,
+  create_actions = {},
 }: AppointmentFormFieldsProps) => {
   const { s_settings, clients, collaborators, services, specialties } = data;
 
@@ -67,23 +79,29 @@ const AppointmentFormFields = ({
 
   return (
     <>
-      <WTextField name="date" label="Fecha" type="date" value={item.date} on_change={on_string_change} />
-      <WSelectField
-        name="start"
-        label="Hora"
-        value={item.start === undefined ? '' : String(item.start)}
-        options={hour_options}
-        placeholder="Seleccionar hora"
-        on_change={on_start_change}
-      />
-      <WSelectField
-        name="client_id"
-        label="Cliente"
-        value={item.client_id}
-        options={client_options}
-        placeholder={clients.length ? 'Seleccionar cliente' : 'No hay clientes registrados'}
-        on_change={on_string_change}
-      />
+      {!hide_slot_fields && (
+        <>
+          <WTextField name="date" label="Fecha" type="date" value={item.date} on_change={on_string_change} />
+          <WSelectField
+            name="start"
+            label="Hora"
+            value={item.start === undefined ? '' : String(item.start)}
+            options={hour_options}
+            placeholder="Seleccionar hora"
+            on_change={on_start_change}
+          />
+        </>
+      )}
+      <WFieldAction action={create_actions.client}>
+        <WSelectField
+          name="client_id"
+          label="Cliente"
+          value={item.client_id}
+          options={client_options}
+          placeholder={clients.length ? 'Seleccionar cliente' : 'No hay clientes registrados'}
+          on_change={on_string_change}
+        />
+      </WFieldAction>
       <WSelectField
         name="specialty_id"
         label="Especialidad (filtro)"
@@ -93,23 +111,29 @@ const AppointmentFormFields = ({
         allow_empty={true}
         on_change={on_specialty_change}
       />
-      <WSelectField
-        name="service_id"
-        label="Servicio"
-        value={item.service_id}
-        options={service_options}
-        placeholder={services.length ? 'Seleccionar servicio' : 'No hay servicios registrados'}
-        on_change={on_string_change}
-      />
-      <WSelectField
-        name="collaborator_id"
-        label="Colaborador"
-        value={item.collaborator_id}
-        options={collaborator_options}
-        placeholder={collaborators.length ? 'Seleccionar colaborador' : 'No hay colaboradores registrados'}
-        on_change={on_string_change}
-      />
-      <WSelectField name="status" label="Estado" value={item.status} options={STATUS_OPTIONS} on_change={on_string_change} />
+      <WFieldAction action={create_actions.service}>
+        <WSelectField
+          name="service_id"
+          label="Servicio"
+          value={item.service_id}
+          options={service_options}
+          placeholder={services.length ? 'Seleccionar servicio' : 'No hay servicios registrados'}
+          on_change={on_string_change}
+        />
+      </WFieldAction>
+      <WFieldAction action={create_actions.collaborator}>
+        <WSelectField
+          name="collaborator_id"
+          label="Colaborador"
+          value={item.collaborator_id}
+          options={collaborator_options}
+          placeholder={collaborators.length ? 'Seleccionar colaborador' : 'No hay colaboradores registrados'}
+          on_change={on_string_change}
+        />
+      </WFieldAction>
+      {!hide_slot_fields && (
+        <WSelectField name="status" label="Estado" value={item.status} options={STATUS_OPTIONS} on_change={on_string_change} />
+      )}
       <WTextField name="notes" label="Notas" multiline={true} rows={2} value={item.notes} on_change={on_string_change} />
       {has_messages && (
         <div className="appointment-form-messages">
@@ -122,3 +146,4 @@ const AppointmentFormFields = ({
 };
 
 export { AppointmentFormFields };
+export type { AppointmentCreateActions };

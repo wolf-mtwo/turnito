@@ -17,6 +17,9 @@ import { NEW_BUTTON_LABEL } from '../constants';
 
 interface NewSpecialtyDialogProps {
   area: Area;
+  on_created?: (specialty: Specialty) => void;
+  label?: string;
+  variant?: 'text' | 'outlined' | 'contained';
 }
 
 const DIALOG_HEADER = {
@@ -24,7 +27,7 @@ const DIALOG_HEADER = {
   title: NEW_BUTTON_LABEL,
 };
 
-const NewSpecialtyDialog = ({ area }: NewSpecialtyDialogProps) => {
+const NewSpecialtyDialog = ({ area, on_created, label = NEW_BUTTON_LABEL, variant = 'contained' }: NewSpecialtyDialogProps) => {
   const dispatch = useDispatch();
   const [open, set_open] = useState(false);
   const { item, set_item, on_string_change } = useFormReducer<Partial<Specialty>>({ area_id: area._id });
@@ -39,20 +42,22 @@ const NewSpecialtyDialog = ({ area }: NewSpecialtyDialogProps) => {
 
   const on_create_click = () => {
     const now = new Date().toISOString();
-    dispatch(create({
+    const specialty: Specialty = {
       _id: uuid_v4(),
       area_id: area._id,
       name: (item.name || '').trim(),
       created_at: now,
       updated_at: now,
-    }));
+    };
+    dispatch(create(specialty));
     set_item({ area_id: area._id });
     set_open(false);
+    on_created?.(specialty);
   };
 
   return (
     <>
-      <WButton variant="contained" on_click={on_open_click} label={NEW_BUTTON_LABEL} />
+      <WButton variant={variant} on_click={on_open_click} label={label} />
       <Modal open={open} onClose={on_close}>
         <Flex class_name="dialog-generic-flex text-separator">
           <ContentTitle config={DIALOG_HEADER} />

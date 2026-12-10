@@ -27,6 +27,8 @@ interface SelectedSlot {
   slot: TimeSlot;
 }
 
+const build_slot_label = (day: WeekDay, slot: TimeSlot) => `${day.label} ${format_minutes(slot.key)}`;
+
 const WeekGrid = ({ area }: WeekGridProps) => {
   const navigate = useNavigate();
   const data = use_schedule_data(area?._id);
@@ -34,6 +36,8 @@ const WeekGrid = ({ area }: WeekGridProps) => {
   // 0 = current week, the grid always shows this week and the next one
   const [week_offset, set_week_offset] = useState(0);
   const [new_initial, set_new_initial] = useState<AppointmentInitial | null>(null);
+  // set when the new cita comes from a hexagon, hides date, time and status
+  const [new_slot_label, set_new_slot_label] = useState<string | undefined>(undefined);
   const [selected_slot, set_selected_slot] = useState<SelectedSlot | null>(null);
   const [editing, set_editing] = useState<Appointment | null>(null);
 
@@ -64,8 +68,18 @@ const WeekGrid = ({ area }: WeekGridProps) => {
     navigate(ROUTE.APPOINTMENTS);
   };
 
+  const on_new_appointment_click = () => {
+    set_new_slot_label(undefined);
+    set_new_initial({});
+  };
+
   const on_new_close = () => {
     set_new_initial(null);
+  };
+
+  const open_new_in_slot = (day: WeekDay, slot: TimeSlot) => {
+    set_new_slot_label(build_slot_label(day, slot));
+    set_new_initial({ date: day.date, start: slot.key });
   };
 
   const on_cell_click = (day: WeekDay, slot: TimeSlot) => {
@@ -73,7 +87,7 @@ const WeekGrid = ({ area }: WeekGridProps) => {
       set_selected_slot({ day, slot });
       return;
     }
-    set_new_initial({ date: day.date, start: slot.key });
+    open_new_in_slot(day, slot);
   };
 
   const on_slot_close = () => {
@@ -82,7 +96,7 @@ const WeekGrid = ({ area }: WeekGridProps) => {
 
   const on_slot_new = () => {
     if (selected_slot) {
-      set_new_initial({ date: selected_slot.day.date, start: selected_slot.slot.key });
+      open_new_in_slot(selected_slot.day, selected_slot.slot);
     }
     set_selected_slot(null);
   };
@@ -96,7 +110,7 @@ const WeekGrid = ({ area }: WeekGridProps) => {
     set_editing(null);
   };
 
-  const slot_label = selected_slot ? `${selected_slot.day.label} ${format_minutes(selected_slot.slot.key)}` : '';
+  const slot_label = selected_slot ? build_slot_label(selected_slot.day, selected_slot.slot) : '';
 
   return (
     <Flex class_name="text-separator">
@@ -108,13 +122,14 @@ const WeekGrid = ({ area }: WeekGridProps) => {
         on_next={on_next_click}
       >
         <WButton variant="outlined" on_click={on_view_appointments_click} label="Ver citas" />
+        <WButton variant="contained" on_click={on_new_appointment_click} label="Nueva cita" />
       </NavigationHeader>
       <Flex.Item>
         <div className="week-grid">
           <WeekTable week_days={week_days} time_slots={time_slots} gap={gap} data={data} on_cell_click={on_cell_click} />
         </div>
       </Flex.Item>
-      {area && <NewAppointmentDialog area={area} open={!!new_initial} initial={new_initial || undefined} on_close={on_new_close} />}
+      {area && <NewAppointmentDialog area={area} open={!!new_initial} initial={new_initial || undefined} slot_label={new_slot_label} on_close={on_new_close} />}
       <SlotAppointmentsDialog
         open={!!selected_slot}
         label={slot_label}

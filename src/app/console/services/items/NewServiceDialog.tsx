@@ -13,6 +13,7 @@ import { Service } from 'app/models/services.model';
 import { Specialty } from 'app/models/specialties.model';
 import { create } from 'app/slices/schedule/services.slice';
 
+import { NewSpecialtyDialog } from '../../specialties/items/NewSpecialtyDialog';
 import { NEW_BUTTON_LABEL } from '../constants';
 import { ServiceFormFields } from './ServiceFormFields';
 import { INITIAL_FORM, build_service_fields, is_valid_service, use_service_handlers } from './service.form';
@@ -20,6 +21,9 @@ import { INITIAL_FORM, build_service_fields, is_valid_service, use_service_handl
 interface NewServiceDialogProps {
   area: Area;
   specialties: Specialty[];
+  on_created?: (service: Service) => void;
+  label?: string;
+  variant?: 'text' | 'outlined' | 'contained';
 }
 
 const DIALOG_HEADER = {
@@ -27,7 +31,7 @@ const DIALOG_HEADER = {
   title: NEW_BUTTON_LABEL,
 };
 
-const NewServiceDialog = ({ area, specialties }: NewServiceDialogProps) => {
+const NewServiceDialog = ({ area, specialties, on_created, label = NEW_BUTTON_LABEL, variant = 'contained' }: NewServiceDialogProps) => {
   const dispatch = useDispatch();
   const [open, set_open] = useState(false);
   const { item, set_item, on_string_change } = useFormReducer<Partial<Service>>({ area_id: area._id, ...INITIAL_FORM });
@@ -41,22 +45,28 @@ const NewServiceDialog = ({ area, specialties }: NewServiceDialogProps) => {
     set_open(false);
   };
 
+  const on_specialty_created = (specialty: Specialty) => {
+    set_item({ ...item, specialty_id: specialty._id });
+  };
+
   const on_create_click = () => {
     const now = new Date().toISOString();
-    dispatch(create({
+    const service: Service = {
       _id: uuid_v4(),
       area_id: area._id,
       ...build_service_fields(item),
       created_at: now,
       updated_at: now,
-    }));
+    };
+    dispatch(create(service));
     set_item({ area_id: area._id, ...INITIAL_FORM });
     set_open(false);
+    on_created?.(service);
   };
 
   return (
     <>
-      <WButton variant="contained" on_click={on_open_click} label={NEW_BUTTON_LABEL} />
+      <WButton variant={variant} on_click={on_open_click} label={label} />
       <Modal open={open} onClose={on_close}>
         <Flex class_name="dialog-generic-flex text-separator">
           <ContentTitle config={DIALOG_HEADER} />
@@ -67,6 +77,7 @@ const NewServiceDialog = ({ area, specialties }: NewServiceDialogProps) => {
               on_string_change={on_string_change}
               on_number_change={on_number_change}
               on_status_change={on_status_change}
+              specialty_action={<NewSpecialtyDialog area={area} label="Nueva" variant="text" on_created={on_specialty_created} />}
             />
           </Flex.Scrap>
           <Flex.Buttoms>

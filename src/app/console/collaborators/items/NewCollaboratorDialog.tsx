@@ -19,6 +19,7 @@ interface NewCollaboratorDialogProps {
   area: Area;
   on_created?: (collaborator: Collaborator) => void;
   label?: string;
+  variant?: 'text' | 'outlined' | 'contained';
 }
 
 const DIALOG_HEADER = {
@@ -31,7 +32,7 @@ const INITIAL_FORM = {
   status: 'enabled' as CollaboratorStatus,
 };
 
-const NewCollaboratorDialog = ({ area, on_created, label = NEW_BUTTON_LABEL }: NewCollaboratorDialogProps) => {
+const NewCollaboratorDialog = ({ area, on_created, label = NEW_BUTTON_LABEL, variant = 'contained' }: NewCollaboratorDialogProps) => {
   const dispatch = useDispatch();
   const [open, set_open] = useState(false);
   const { item, set_item, on_string_change, on_checkbox_change } = useFormReducer<Partial<Collaborator>>({ area_id: area._id, ...INITIAL_FORM });
@@ -74,7 +75,7 @@ const NewCollaboratorDialog = ({ area, on_created, label = NEW_BUTTON_LABEL }: N
 
   return (
     <>
-      <WButton variant="contained" on_click={on_open_click} label={label} />
+      <WButton variant={variant} on_click={on_open_click} label={label} />
       <Modal open={open} onClose={on_close}>
         <Flex class_name="dialog-generic-flex text-separator">
           <ContentTitle config={DIALOG_HEADER} />

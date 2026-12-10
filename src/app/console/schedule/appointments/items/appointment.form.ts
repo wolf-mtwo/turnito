@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from 'react';
 
 import { Appointment } from 'app/models/appointments.model';
+import { Client } from 'app/models/clients.model';
+import { Collaborator } from 'app/models/collaborators.model';
+import { Service } from 'app/models/services.model';
 
 import { find_conflicts, format_time_range } from '../../appointment.functions';
 import { from_date_key, parse_hour } from '../../schedule.functions';
@@ -54,6 +57,24 @@ const use_appointment_form = (data: ScheduleData, initial: AppointmentForm) => {
     set_item({ ...item, specialty_id, service_id: keep_service ? item.service_id : undefined });
   };
 
+  // created on the fly from the form, select them right away
+  const on_client_created = (client: Client) => {
+    set_item((current) => ({ ...current, client_id: client._id }));
+  };
+
+  const on_collaborator_created = (collaborator: Collaborator) => {
+    set_item((current) => ({ ...current, collaborator_id: collaborator._id }));
+  };
+
+  const on_service_created = (service: Service) => {
+    // move the filter so the new service is listed
+    set_item((current) => ({
+      ...current,
+      service_id: service._id,
+      specialty_id: current.specialty_id ? service.specialty_id : undefined,
+    }));
+  };
+
   const fields = useMemo(() => build_appointment_fields(item, data), [item, data]);
 
   const conflicts = useMemo(() => find_conflicts({ ...fields, _id: item._id }, data.appointments), [fields, item._id, data.appointments]);
@@ -97,6 +118,9 @@ const use_appointment_form = (data: ScheduleData, initial: AppointmentForm) => {
     on_string_change,
     on_start_change,
     on_specialty_change,
+    on_client_created,
+    on_collaborator_created,
+    on_service_created,
   };
 };
 
